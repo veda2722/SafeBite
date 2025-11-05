@@ -34,12 +34,14 @@ const handleRecommendation = async () => {
     // Normalize response so callers always receive an object with finalProductIds
     return {
       finalProductIds: result?.finalProductIds || result?.productIds || [],
+      // keep legacy `productIds` key for callers that referenced it previously
+      productIds: result?.productIds || result?.finalProductIds || [],
       raw: result,
     };
   } catch (error) {
     console.error("Error handling recommendation:", error);
     // Return a safe default so callers won't attempt to read properties of undefined
-    return { finalProductIds: [] };
+    return { finalProductIds: [], productIds: [] };
   }
 };
 export default handleRecommendation;
